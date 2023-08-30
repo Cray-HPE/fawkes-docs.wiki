@@ -5,7 +5,7 @@
 Bond setup:
 
 ```bash
-nmcli connection add con-name bond0 type bond ifname bond0 bond.options "mode=802.3ad,miimon=100,lacp_rate=fast,xmit_hash_policy=layer2,ad_select=bandwidth" ipv4.method disabled ethernet.mtu 9000 ipv6.method disabled
+nmcli connection add con-name bond0 type bond ifname bond0 bond.options "mode=802.3ad,miimon=100,lacp_rate=fast,xmit_hash_policy=layer2,ad_select=bandwidth" ethernet.mtu 9000 ipv4.method disabled ipv6.method disabled
 nmcli connection add con-name mgmt0 type ethernet ifname mgmt0 master bond0 ethernet.mtu 9000
 nmcli connection add con-name mgmt1 type ethernet ifname mgmt1 master bond0 ethernet.mtu 9000
 nmcli connection up mgmt1
@@ -37,8 +37,8 @@ nmcli connection up bond0.cmn0
 `eth1` and `eth2`:
 
 ```bash
-nmcli connection add con-name eth1 type ethernet ifname eth1 ipv4.address 10.1.1.1/16 ipv4.gateway 10.1.0.1 ipv4.method manual ipv6.method disabled
-nmcli connection add con-name eth2 type ethernet ifname eth2 ipv4.address 10.254.1.1/17 ipv4.gateway 10.254.0.1 ipv4.method manual ipv6.method disabled
+nmcli connection add con-name eth1 type ethernet ifname eth1 ipv4.address 10.1.1.1/16 ipv4.gateway 10.1.0.1 ethernet.mtu 9000 ipv4.method manual ipv6.method disabled
+nmcli connection add con-name eth2 type ethernet ifname eth2 ipv4.address 10.254.1.1/17 ipv4.gateway 10.254.0.1 ethernet.mtu 9000 ipv4.method manual ipv6.method disabled
 ```
 
 `eth3` (redbull's IPs):
